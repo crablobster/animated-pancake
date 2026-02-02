@@ -1,9 +1,10 @@
 /*
  * main.c
- * @author <your-name>
+ * @author Sam Robertson
  */
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "stats.h"
 #include "menu.h"
 
@@ -13,7 +14,13 @@
  * @brief Main function
  */
 int main(int argc, char *argv[]) {
-	// TODO
+	register wordstats_t *stats = malloc(sizeof(wordstats_t));
+	getStrings(stats);
+	while (doMenu(stats));
 	printf("Exiting...\n");
+	free(stats);
+	//for (int i = 0; i < 26; i++) {
+	//	printf(",asterisks[%d][i]",i);
+	//}
 	return 0;
 }
